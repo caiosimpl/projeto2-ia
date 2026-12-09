@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 568" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="realize" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+      <path d="M 0 5 L 6 1 L 12 5 L 6 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="568" fill="#ffffff"/>
+
+  <!-- ==================== PACKAGE 1: INGESTION (JOÃO GUILHERME) ==================== -->
+  <g id="pkg-ingestion">
+    <rect x="8" y="8" width="352" height="260" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <rect x="8" y="8" width="352" height="26" rx="6" fill="#1d4ed8"/>
+    <rect x="8" y="24" width="352" height="10" fill="#1d4ed8"/>
+    <text x="18" y="25" fill="#ffffff" font-size="11.5" font-weight="700">«package» ingestion</text>
+    <rect x="218" y="12" width="134" height="18" rx="9" fill="#dbeafe"/>
+    <text x="285" y="24.5" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="700">João Guilherme</text>
+
+    <!-- RedditDataSource -->
+    <rect x="18" y="44" width="166" height="62" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="101" y="57" text-anchor="middle" fill="#1d4ed8" font-size="8.5" font-style="italic">«interface»</text>
+    <text x="101" y="69" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">RedditDataSource</text>
+    <line x1="18" y1="74" x2="184" y2="74" stroke="#93c5fd" stroke-width="1"/>
+    <text x="24" y="87" fill="#334155" font-size="8.8">+ fetch_post(url, limit): Post</text>
+    <text x="24" y="99" fill="#334155" font-size="8.8">+ fetch_subreddit(name, lim)</text>
+
+    <!-- PrawRedditClient -->
+    <rect x="18" y="130" width="166" height="54" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="101" y="144" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">PrawRedditClient</text>
+    <line x1="18" y1="149" x2="184" y2="149" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="24" y="161" fill="#475569" font-size="8.5">- client_id, user_agent: str</text>
+    <text x="24" y="174" fill="#334155" font-size="8.5">+ fetch_post() / fetch_sub()</text>
+
+    <!-- JsonFallbackClient -->
+    <rect x="18" y="202" width="166" height="54" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="101" y="216" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">JsonFallbackClient</text>
+    <line x1="18" y1="221" x2="184" y2="221" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="24" y="233" fill="#475569" font-size="8.5">- timeout_sec: int</text>
+    <text x="24" y="246" fill="#334155" font-size="8.5">+ fetch_post() / fetch_sub()</text>
+
+    <!-- RedditPost -->
+    <rect x="198" y="44" width="152" height="74" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="274" y="58" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">RedditPost</text>
+    <line x1="198" y1="63" x2="350" y2="63" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="204" y="75" fill="#475569" font-size="8.5">+ post_id, subreddit: str</text>
+    <text x="204" y="87" fill="#475569" font-size="8.5">+ title, body: str</text>
+    <text x="204" y="99" fill="#475569" font-size="8.5">+ comments: List&lt;Comment&gt;</text>
+
+    <!-- RedditComment -->
+    <rect x="198" y="138" width="152" height="54" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="274" y="152" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">RedditComment</text>
+    <line x1="198" y1="157" x2="350" y2="157" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="204" y="169" fill="#475569" font-size="8.5">+ comment_id, raw_text</text>
+    <text x="204" y="182" fill="#475569" font-size="8.5">+ score, created_utc</text>
+
+    <!-- CsvUploadReader -->
+    <rect x="198" y="208" width="152" height="48" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="274" y="222" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">CsvUploadReader</text>
+    <line x1="198" y1="227" x2="350" y2="227" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="204" y="242" fill="#334155" font-size="8.5">+ read_csv(bytes): List&lt;Post&gt;</text>
+
+    <!-- Internal arrows -->
+    <line x1="101" y1="130" x2="101" y2="106" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#realize)"/>
+    <path d="M 18 229 L 12 229 L 12 80 L 18 80" fill="none" stroke="#334155" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#realize)"/>
+    <line x1="274" y1="118" x2="274" y2="138" stroke="#334155" stroke-width="1.2" marker-start="url(#diamond)"/>
+    <text x="282" y="132" fill="#475569" font-size="8">1..*</text>
+  </g>
+
+  <!-- ==================== PACKAGE 2: NLP & BASELINE (CAIO) ==================== -->
+  <g id="pkg-nlp">
+    <rect x="380" y="8" width="356" height="260" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+    <rect x="380" y="8" width="356" height="26" rx="6" fill="#047857"/>
+    <rect x="380" y="24" width="356" height="10" fill="#047857"/>
+    <text x="390" y="25" fill="#ffffff" font-size="11.5" font-weight="700">«package» nlp_baseline</text>
+    <rect x="650" y="12" width="78" height="18" rx="9" fill="#d1fae5"/>
+    <text x="689" y="24.5" text-anchor="middle" fill="#064e3b" font-size="10.5" font-weight="700">Caio</text>
+
+    <!-- TextPreprocessor -->
+    <rect x="392" y="44" width="164" height="74" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="474" y="58" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">TextPreprocessor</text>
+    <line x1="392" y1="63" x2="556" y2="63" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="398" y="76" fill="#334155" font-size="8.5">+ anonymize_users(text)</text>
+    <text x="398" y="89" fill="#334155" font-size="8.5">+ clean_markdown_urls(t)</text>
+    <text x="398" y="102" fill="#334155" font-size="8.5">+ normalize(text): str</text>
+
+    <!-- CaddDatasetLoader -->
+    <rect x="568" y="44" width="156" height="74" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="646" y="58" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">CaddDatasetLoader</text>
+    <line x1="568" y1="63" x2="724" y2="63" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="574" y="76" fill="#475569" font-size="8.5">- csv_path: str</text>
+    <text x="574" y="89" fill="#334155" font-size="8.5">+ load_splits(): Tuple</text>
+    <text x="574" y="102" fill="#334155" font-size="8.5">+ map_to_3_classes(l1)</text>
+
+    <!-- BaselineClassifier -->
+    <rect x="392" y="138" width="164" height="68" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="474" y="152" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">BaselineClassifier</text>
+    <line x1="392" y1="157" x2="556" y2="157" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="398" y="169" fill="#475569" font-size="8.5">- vectorizer: TfidfVectorizer</text>
+    <text x="398" y="181" fill="#475569" font-size="8.5">- model: LogisticRegression</text>
+    <text x="398" y="195" fill="#334155" font-size="8.5">+ train() / predict_batch()</text>
+
+    <!-- ModelEvaluator -->
+    <rect x="568" y="138" width="156" height="54" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="646" y="152" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">ModelEvaluator</text>
+    <line x1="568" y1="157" x2="724" y2="157" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="574" y="170" fill="#334155" font-size="8.5">+ compute_metrics(): Rep</text>
+    <text x="574" y="183" fill="#334155" font-size="8.5">+ run_ablation(): dict</text>
+
+    <!-- EvaluationReport -->
+    <rect x="568" y="206" width="156" height="50" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="646" y="220" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">EvaluationReport</text>
+    <line x1="568" y1="225" x2="724" y2="225" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="574" y="237" fill="#475569" font-size="8.5">+ macro_f1, per_class_f1</text>
+    <text x="574" y="249" fill="#475569" font-size="8.5">+ confusion_matrix</text>
+
+    <!-- Internal arrows -->
+    <line x1="646" y1="192" x2="646" y2="206" stroke="#334155" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+    <path d="M 556 154 L 562 154 L 562 90 L 568 90" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ==================== PACKAGE 3: AI MODEL (ALEXANDRE) ==================== -->
+  <g id="pkg-ai">
+    <rect x="758" y="8" width="354" height="260" rx="6" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+    <rect x="758" y="8" width="354" height="26" rx="6" fill="#6d28d9"/>
+    <rect x="758" y="24" width="354" height="10" fill="#6d28d9"/>
+    <text x="768" y="25" fill="#ffffff" font-size="11.5" font-weight="700">«package» ai_model</text>
+    <rect x="1008" y="12" width="96" height="18" rx="9" fill="#ede9fe"/>
+    <text x="1056" y="24.5" text-anchor="middle" fill="#4c1d95" font-size="10.5" font-weight="700">Alexandre</text>
+
+    <!-- HateSpeechClassifier -->
+    <rect x="770" y="44" width="168" height="54" rx="3" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="854" y="57" text-anchor="middle" fill="#6d28d9" font-size="8.5" font-style="italic">«interface»</text>
+    <text x="854" y="69" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">HateSpeechClassifier</text>
+    <line x1="770" y1="74" x2="938" y2="74" stroke="#c4b5fd" stroke-width="1"/>
+    <text x="776" y="89" fill="#334155" font-size="8.5">+ predict_batch(items): List</text>
+
+    <!-- PredictionResult -->
+    <rect x="950" y="44" width="150" height="64" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="1025" y="58" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">PredictionResult</text>
+    <line x1="950" y1="63" x2="1100" y2="63" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="956" y="76" fill="#475569" font-size="8.5">+ label: str (3 classes)</text>
+    <text x="956" y="88" fill="#475569" font-size="8.5">+ confidence: float</text>
+    <text x="956" y="100" fill="#475569" font-size="8.5">+ probabilities: dict</text>
+
+    <!-- HateBertClassifier -->
+    <rect x="770" y="120" width="168" height="64" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="854" y="134" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">HateBertClassifier</text>
+    <line x1="770" y1="139" x2="938" y2="139" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="776" y="151" fill="#475569" font-size="8.5">- checkpoint_path, device</text>
+    <text x="776" y="164" fill="#334155" font-size="8.5">+ load_model(): void</text>
+    <text x="776" y="176" fill="#334155" font-size="8.5">+ predict_batch(items)</text>
+
+    <!-- ContextualInputFormatter -->
+    <rect x="950" y="126" width="150" height="58" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="1025" y="140" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">ContextualInputFormatter</text>
+    <line x1="950" y1="145" x2="1100" y2="145" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="956" y="158" fill="#475569" font-size="8.3">- max_tokens: int = 512</text>
+    <text x="956" y="172" fill="#334155" font-size="8.3">+ format_pair(c, t, b): str</text>
+
+    <!-- HateBertTrainer -->
+    <rect x="770" y="200" width="330" height="56" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="935" y="214" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">HateBertTrainer</text>
+    <line x1="770" y1="219" x2="1100" y2="219" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="778" y="232" fill="#475569" font-size="8.5">- base_model: "GroNLP/hateBERT"  - lr, epochs, class_weights</text>
+    <text x="778" y="246" fill="#334155" font-size="8.5">+ fine_tune(train_df, val_df): checkpoint_path</text>
+
+    <!-- Internal arrows -->
+    <line x1="854" y1="120" x2="854" y2="98" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#realize)"/>
+    <line x1="938" y1="71" x2="950" y2="71" stroke="#334155" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+    <line x1="938" y1="154" x2="950" y2="154" stroke="#334155" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <line x1="854" y1="200" x2="854" y2="184" stroke="#334155" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ==================== PACKAGE 4: BACKEND (DAVI FALSÃO) ==================== -->
+  <g id="pkg-backend">
+    <rect x="8" y="302" width="540" height="256" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+    <rect x="8" y="302" width="540" height="26" rx="6" fill="#b45309"/>
+    <rect x="8" y="318" width="540" height="10" fill="#b45309"/>
+    <text x="18" y="319" fill="#ffffff" font-size="11.5" font-weight="700">«package» backend (FastAPI + SQLite)</text>
+    <rect x="424" y="306" width="114" height="18" rx="9" fill="#fef3c7"/>
+    <text x="481" y="318.5" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700">Davi Falsão</text>
+
+    <!-- AnalysisRepository -->
+    <rect x="20" y="340" width="152" height="82" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="96" y="354" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">AnalysisRepository</text>
+    <line x1="20" y1="359" x2="172" y2="359" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="26" y="372" fill="#475569" font-size="8.5">- session: SQLiteSession</text>
+    <text x="26" y="385" fill="#334155" font-size="8.5">+ save(job): AnalysisJob</text>
+    <text x="26" y="398" fill="#334155" font-size="8.5">+ find_by_id(id): Job</text>
+    <text x="26" y="411" fill="#334155" font-size="8.5">+ list_all(): List&lt;Job&gt;</text>
+
+    <!-- AnalysisService -->
+    <rect x="190" y="340" width="174" height="82" rx="3" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+    <text x="277" y="354" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">AnalysisService</text>
+    <line x1="190" y1="359" x2="364" y2="359" stroke="#fcd34d" stroke-width="1"/>
+    <text x="196" y="372" fill="#475569" font-size="8.5">- source: RedditDataSource</text>
+    <text x="196" y="384" fill="#475569" font-size="8.5">- prep, classifier, repo</text>
+    <text x="196" y="398" fill="#334155" font-size="8.5">+ run_reddit_analysis(req)</text>
+    <text x="196" y="411" fill="#334155" font-size="8.5">+ run_csv_analysis(bytes)</text>
+
+    <!-- AnalysisController -->
+    <rect x="382" y="340" width="154" height="82" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="459" y="354" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">AnalysisController</text>
+    <line x1="382" y1="359" x2="536" y2="359" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="388" y="372" fill="#334155" font-size="8.4">+ POST /analyses/reddit</text>
+    <text x="388" y="385" fill="#334155" font-size="8.4">+ POST /analyses/csv</text>
+    <text x="388" y="398" fill="#334155" font-size="8.4">+ GET /analyses</text>
+    <text x="388" y="411" fill="#334155" font-size="8.4">+ GET /analyses/{id}</text>
+
+    <!-- AnalysisJob -->
+    <rect x="20" y="448" width="244" height="96" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="142" y="462" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">AnalysisJob (Entity)</text>
+    <line x1="20" y1="467" x2="264" y2="467" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="26" y="481" fill="#475569" font-size="8.5">+ id: str (PK)   + source_type, target: str</text>
+    <text x="26" y="495" fill="#475569" font-size="8.5">+ post_title, model_used: str</text>
+    <text x="26" y="509" fill="#475569" font-size="8.5">+ hate_cnt, offensive_cnt, neutral_cnt: int</text>
+    <text x="26" y="523" fill="#475569" font-size="8.5">+ created_at: datetime</text>
+
+    <!-- ClassifiedComment -->
+    <rect x="292" y="448" width="244" height="96" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="414" y="462" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">ClassifiedComment (Entity)</text>
+    <line x1="292" y1="467" x2="536" y2="467" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="298" y="481" fill="#475569" font-size="8.5">+ id: str (PK)   + job_id: str (FK)</text>
+    <text x="298" y="495" fill="#475569" font-size="8.5">+ cleaned_text: str</text>
+    <text x="298" y="509" fill="#475569" font-size="8.5">+ predicted_label: str  + confidence: float</text>
+    <text x="298" y="523" fill="#475569" font-size="8.5">+ prob_hate, prob_off, prob_neutral: float</text>
+
+    <!-- Internal arrows -->
+    <line x1="382" y1="381" x2="364" y2="381" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <line x1="190" y1="381" x2="172" y2="381" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <line x1="96" y1="422" x2="96" y2="448" stroke="#334155" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+    <line x1="264" y1="496" x2="292" y2="496" stroke="#334155" stroke-width="1.2" marker-start="url(#diamond)"/>
+    <text x="275" y="490" fill="#475569" font-size="8">1..*</text>
+  </g>
+
+  <!-- ==================== PACKAGE 5: FRONTEND (LAFRANCESCO) ==================== -->
+  <g id="pkg-frontend">
+    <rect x="576" y="302" width="536" height="256" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="1.6"/>
+    <rect x="576" y="302" width="536" height="26" rx="6" fill="#be123c"/>
+    <rect x="576" y="318" width="536" height="10" fill="#be123c"/>
+    <text x="586" y="319" fill="#ffffff" font-size="11.5" font-weight="700">«package» frontend (React SPA)</text>
+    <rect x="988" y="306" width="114" height="18" rx="9" fill="#ffe4e6"/>
+    <text x="1045" y="318.5" text-anchor="middle" fill="#881337" font-size="10.5" font-weight="700">LaFrancesco</text>
+
+    <!-- ApiClient -->
+    <rect x="588" y="340" width="166" height="82" rx="3" fill="#ffffff" stroke="#be123c" stroke-width="1.2"/>
+    <text x="671" y="354" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">ApiClient</text>
+    <line x1="588" y1="359" x2="754" y2="359" stroke="#fda4af" stroke-width="1"/>
+    <text x="594" y="372" fill="#475569" font-size="8.4">- baseUrl: string</text>
+    <text x="594" y="385" fill="#334155" font-size="8.4">+ submitReddit(payload)</text>
+    <text x="594" y="398" fill="#334155" font-size="8.4">+ submitCsv(file)</text>
+    <text x="594" y="411" fill="#334155" font-size="8.4">+ fetchHistory() / getById()</text>
+
+    <!-- AnalysisForm -->
+    <rect x="772" y="340" width="156" height="82" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="850" y="354" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">AnalysisForm</text>
+    <line x1="772" y1="359" x2="928" y2="359" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="778" y="373" fill="#475569" font-size="8.4">+ sourceType, target</text>
+    <text x="778" y="386" fill="#475569" font-size="8.4">+ modelChoice: string</text>
+    <text x="778" y="401" fill="#334155" font-size="8.4">+ onSubmit(): void</text>
+
+    <!-- HistoryView -->
+    <rect x="944" y="340" width="156" height="82" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="1022" y="354" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">HistoryView</text>
+    <line x1="944" y1="359" x2="1100" y2="359" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="950" y="374" fill="#475569" font-size="8.4">+ jobs: AnalysisJob[]</text>
+    <text x="950" y="390" fill="#334155" font-size="8.4">+ onSelectJob(id)</text>
+
+    <!-- AnalysisDashboard -->
+    <rect x="588" y="448" width="166" height="96" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="671" y="462" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">AnalysisDashboard</text>
+    <line x1="588" y1="467" x2="754" y2="467" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="594" y="482" fill="#475569" font-size="8.4">+ activeJob: AnalysisJob</text>
+    <text x="594" y="496" fill="#475569" font-size="8.4">+ selectedFilter: string</text>
+    <text x="594" y="512" fill="#334155" font-size="8.4">+ renderSummaryCards()</text>
+
+    <!-- ClassDistributionChart -->
+    <rect x="772" y="448" width="156" height="96" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="850" y="462" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">ClassDistributionChart</text>
+    <line x1="772" y1="467" x2="928" y2="467" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="778" y="482" fill="#475569" font-size="8.4">+ counts: ClassCounts</text>
+    <text x="778" y="498" fill="#334155" font-size="8.4">+ renderChart(): JSX</text>
+
+    <!-- CommentTable -->
+    <rect x="944" y="448" width="156" height="96" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.1"/>
+    <text x="1022" y="462" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">CommentTable</text>
+    <line x1="944" y1="467" x2="1100" y2="467" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="950" y="482" fill="#475569" font-size="8.4">+ comments: Comment[]</text>
+    <text x="950" y="496" fill="#334155" font-size="8.4">+ filterByLabel(label)</text>
+    <text x="950" y="510" fill="#334155" font-size="8.4">+ sortByConfidence()</text>
+
+    <!-- Internal arrows -->
+    <line x1="772" y1="381" x2="754" y2="381" stroke="#334155" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <path d="M 1022 422 L 1022 434 L 671 434 L 671 422" fill="none" stroke="#334155" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <line x1="754" y1="496" x2="772" y2="496" stroke="#334155" stroke-width="1.1" marker-end="url(#arrow)"/>
+    <path d="M 671 544 L 671 552 L 1022 552 L 1022 544" fill="none" stroke="#334155" stroke-width="1.1" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ==================== CROSS-PACKAGE RELATIONSHIPS ==================== -->
+  <!-- Frontend ApiClient -> Backend AnalysisController (HTTP/JSON) -->
+  <line x1="588" y1="381" x2="536" y2="381" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+  <rect x="544" y="361" width="38" height="14" rx="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6"/>
+  <text x="563" y="370.5" text-anchor="middle" fill="#0f172a" font-size="6.8" font-weight="700">HTTP/JSON</text>
+
+  <!-- Backend AnalysisService -> ingestion, nlp_baseline, ai_model via clean channel y=285 -->
+  <line x1="277" y1="340" x2="277" y2="285" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="184" y1="285" x2="854" y2="285" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="184" y1="285" x2="184" y2="268" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="474" y1="285" x2="474" y2="268" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="854" y1="285" x2="854" y2="268" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="488" y="276" width="222" height="16" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="599" y="287" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="600">orquestra coleta, pré-processamento e inferência</text>
+
+  <!-- BaselineClassifier realizes HateSpeechClassifier via gap x=747 -->
+  <path d="M 474 206 L 474 260 L 747 260 L 747 71 L 770 71" fill="none" stroke="#047857" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#realize)"/>
+  <!-- HateBertTrainer consumes CaddDatasetLoader -->
+  <path d="M 770 228 L 741 228 L 741 80 L 724 80" fill="none" stroke="#6d28d9" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+</svg>

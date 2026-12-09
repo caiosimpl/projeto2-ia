@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Entrega Nota 02 — Detecção Contextual de Discurso de Ódio no Reddit</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8.5mm 10.5mm 8.5mm 10.5mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #0f172a;
+      font-size: 8.2pt;
+      line-height: 1.32;
+      background: #ffffff;
+    }
+
+    /* Header */
+    .doc-header {
+      border-bottom: 2.2px solid #1e3a8a;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+    }
+    .doc-kicker {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #1d4ed8;
+      margin-bottom: 2px;
+    }
+    .doc-title {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .doc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8pt;
+      color: #334155;
+      gap: 10px;
+    }
+    .doc-meta strong {
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 9.3pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      border-left: 3.2px solid #1d4ed8;
+      padding-left: 6px;
+      margin-top: 7px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    p {
+      text-align: justify;
+      margin-bottom: 4px;
+    }
+
+    /* Division Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px 0;
+      font-size: 7.55pt;
+      line-height: 1.25;
+    }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 3.8px 5px;
+      border: 1px solid #1e3a8a;
+    }
+    td {
+      padding: 3.4px 5px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 5.5px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 7.2pt;
+      white-space: nowrap;
+    }
+    .b-blue   { background: #dbeafe; color: #1e3a8a; }
+    .b-green  { background: #d1fae5; color: #064e3b; }
+    .b-purple { background: #ede9fe; color: #4c1d95; }
+    .b-amber  { background: #fef3c7; color: #78350f; }
+    .b-rose   { background: #ffe4e6; color: #881337; }
+
+    /* Papers section */
+    .paper-item {
+      margin-bottom: 5px;
+      padding: 4.5px 7px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #1d4ed8;
+      border-radius: 3px;
+    }
+    .paper-title {
+      font-size: 7.95pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1px;
+    }
+    .paper-link {
+      font-size: 7.45pt;
+      color: #1d4ed8;
+      text-decoration: none;
+      word-break: break-all;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+    .paper-summary {
+      font-size: 7.75pt;
+      line-height: 1.29;
+      text-align: justify;
+      margin-bottom: 0;
+      color: #1e293b;
+    }
+
+    /* Page 2 */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    .page2-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.6px solid #1e3a8a;
+      padding-bottom: 3.5px;
+      margin-bottom: 7px;
+    }
+    .page2-header span {
+      font-size: 7.9pt;
+      color: #475569;
+      font-weight: 600;
+    }
+    .diagram-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 7px 5px 7px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+    .diagram-caption {
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .diagram-caption small {
+      font-weight: 500;
+      color: #475569;
+      font-size: 7.3pt;
+      white-space: nowrap;
+    }
+    .diagram-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .legend-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 5px 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 7.5pt;
+      color: #334155;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1 ==================== -->
+  <!-- NOTA: Revise e substitua eventuais apelidos pelos nomes completos oficiais antes do envio por e-mail. -->
+  <div class="doc-header">
+    <div class="doc-kicker">Universidade Federal de Campina Grande (UFCG) • Inteligência Artificial • Entrega Nota 02</div>
+    <div class="doc-title">Detecção Contextual de Discurso de Ódio em Comentários do Reddit</div>
+    <div class="doc-meta">
+      <div><strong>Equipe:</strong> João Guilherme, Caio, Alexandre, Davi Falsão e LaFrancesco</div>
+      <div><strong>Data:</strong> 10 de dezembro de 2026</div>
+    </div>
+  </div>
+
+  <h2>1. Visão Geral do Projeto e Estratégia de IA</h2>
+  <p>
+    Este trabalho especifica uma aplicação web (<strong>React + FastAPI + SQLite</strong>) para detecção automatizada de discurso de ódio em comentários do <strong>Reddit</strong> em inglês. A partir da URL de um post, de um subreddit ou de um arquivo CSV, o sistema coleta os comentários junto ao contexto da postagem (<em>título e corpo</em>) via <strong>PRAW</strong> (com fallback automático para endpoint <code>.json</code> público e CSV), anonimiza identificadores <code>u/user</code> e classifica cada comentário em três categorias — <strong>Hate Speech</strong>, <strong>Offensive</strong> e <strong>Neutral</strong> — distinguindo palavrões/linguagem ofensiva comum de ataques dirigidos a grupos protegidos. A arquitetura de IA compara um <strong>baseline clássico</strong> (TF-IDF + Regressão Logística) com o modelo principal <strong>HateBERT</strong> submetido a <em>fine-tuning</em> contextual (<code>[Comment] [SEP] [Title + Body]</code>, até 512 tokens, com <code>class weights</code> em GPU) sobre o dataset <strong>CADD</strong> (24.506 comentários do Reddit: 11.899 Neutral [48,6%], 8.932 Offensive [36,4%] e 3.675 Hate Speech [15,0%]), avaliados por <strong>Macro-F1</strong>, matriz de confusão e estudo de ablação (com vs. sem contexto). Todas as diretrizes éticas do CADD são seguidas (sem contato, desanonimização ou redistribuição de excertos reais).
+  </p>
+
+  <h2>2. Divisão de Tarefas entre os Integrantes (Todos Implementam Código)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14.5%;">Integrante</th>
+        <th style="width:20.5%;">Frente / Pacote UML</th>
+        <th style="width:40%;">Classes e Funcionalidades sob Responsabilidade</th>
+        <th style="width:25%;">Embasamento Teórico</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-blue">João Guilherme</span></td>
+        <td><strong>Frente 1 — Coleta Reddit</strong><br/><code>ingestion</code></td>
+        <td><code>RedditDataSource</code>, <code>PrawRedditClient</code>, <code>JsonFallbackClient</code>, <code>CsvUploadReader</code>, <code>RedditPost</code>, <code>RedditComment</code>. Coleta via PRAW, fallback <code>.json</code>/CSV e testes unitários com mocks.</td>
+        <td>Estrutura contextual <code>Title + Body + Comment</code> (Song et al., 2021)</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-green">Caio</span></td>
+        <td><strong>Frente 2 — NLP, CADD &amp; Baseline</strong><br/><code>nlp_baseline</code></td>
+        <td><code>TextPreprocessor</code>, <code>CaddDatasetLoader</code>, <code>BaselineClassifier</code>, <code>ModelEvaluator</code>, <code>EvaluationReport</code>. Anonimização <code>u/user</code>, mapeamento 3-classes do CADD, TF-IDF + Regressão Logística, Macro-F1 e ablação.</td>
+        <td><strong>Song et al. (2021 — CADD)</strong> e <strong>Davidson et al. (2017)</strong></td>
+      </tr>
+      <tr>
+        <td><span class="badge b-purple">Alexandre</span></td>
+        <td><strong>Frente 3 — Modelo Principal IA</strong><br/><code>ai_model</code></td>
+        <td><code>HateSpeechClassifier</code>, <code>ContextualInputFormatter</code>, <code>HateBertTrainer</code>, <code>HateBertClassifier</code>, <code>PredictionResult</code>. Formatação contextual (≤512 tokens), fine-tuning do HateBERT em GPU com <code>class weights</code> e inferência em lote.</td>
+        <td><strong>Caselli et al. (2021 — HateBERT)</strong></td>
+      </tr>
+      <tr>
+        <td><span class="badge b-amber">Davi Falsão</span></td>
+        <td><strong>Frente 4 — Backend &amp; Banco</strong><br/><code>backend</code></td>
+        <td><code>AnalysisController</code>, <code>AnalysisService</code>, <code>AnalysisRepository</code>, <code>AnalysisJob</code>, <code>ClassifiedComment</code>. API REST em FastAPI, orquestração do pipeline, persistência do histórico em SQLite (SQLAlchemy) e testes de integração.</td>
+        <td>Domínio geral dos 3 artigos (contrato contextual e comparativo)</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-rose">LaFrancesco</span></td>
+        <td><strong>Frente 5 — Frontend Web</strong><br/><code>frontend</code></td>
+        <td><code>ApiClient</code>, <code>AnalysisForm</code>, <code>AnalysisDashboard</code>, <code>ClassDistributionChart</code>, <code>CommentTable</code>, <code>HistoryView</code>. SPA React com submissão de URL/subreddit/CSV, gráficos de distribuição, filtros e histórico.</td>
+        <td>Domínio geral dos 3 artigos (taxonomia de 3 classes e métricas)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Artigos Teóricos que Embasam o Trabalho</h2>
+
+  <div class="paper-item">
+    <div class="paper-title">1. Song, H., Ryu, S. H., Lee, H., &amp; Park, J. (2021). <em>A Large-scale Comprehensive Abusiveness Detection Dataset with Multifaceted Labels from Reddit.</em> CoNLL 2021, ACL Anthology.</div>
+    <a class="paper-link" href="https://aclanthology.org/2021.conll-1.43/">https://aclanthology.org/2021.conll-1.43/</a>
+    <p class="paper-summary">
+      O artigo apresenta o <strong>CADD</strong>, um corpus em larga escala com 24.506 comentários do Reddit em inglês anotados sob uma taxonomia hierárquica multifacetada em seis níveis (<code>L1</code>–<code>L6</code>), diferenciando conteúdo não abusivo, discurso de ódio, linguagem depreciativa e profanidade, além de alvo demográfico e ataques implícitos. Seu principal diferencial técnico é incorporar explicitamente o <strong>contexto da postagem</strong> (título e corpo do post) junto a cada comentário-alvo, permitindo avaliar casos ambíguos que dependem do tópico original da discussão. Neste projeto, o artigo embasa a escolha da base de treino/avaliação, o mapeamento das classes da camada <code>L1</code> (<code>Non-abusive</code>→Neutral; <code>Derogatory+Profanity</code>→Offensive; <code>Hate speech</code>→Hate Speech), a modelagem contextual da entrada e as diretrizes éticas de anonimização e privacidade.
+    </p>
+  </div>
+
+  <div class="paper-item">
+    <div class="paper-title">2. Davidson, T., Warmsley, D., Macy, M., &amp; Weber, I. (2017). <em>Automated Hate Speech Detection and the Problem of Offensive Language.</em> ICWSM 2017 (AAAI).</div>
+    <a class="paper-link" href="https://arxiv.org/abs/1703.04009">https://arxiv.org/abs/1703.04009</a>
+    <p class="paper-summary">
+      Os autores demonstram que métodos puramente lexicais para detecção de discurso de ódio apresentam baixa precisão em redes sociais porque rotulam indevidamente palavrões e linguagem ofensiva coloquial como discurso de ódio. Para superar esse gargalo, propõem uma formulação supervisionada em <strong>três classes</strong> (<em>Hate Speech</em>, <em>Offensive Language</em> e <em>Neither</em>), combinando extração de atributos via <em>n-gramas</em> ponderados por TF-IDF com classificadores lineares regularizados (como Regressão Logística). O trabalho fundamenta diretamente a definição das três classes do nosso sistema — essencial no vocabulário informal do Reddit — e serve de referência para o <code>BaselineClassifier</code> implementado por Caio para comparação experimental rigorosa frente ao modelo neural.
+    </p>
+  </div>
+
+  <div class="paper-item">
+    <div class="paper-title">3. Caselli, T., Basile, V., Mitrović, J., &amp; Granitzer, M. (2021). <em>HateBERT: Retraining BERT for Abusive Language Detection in English.</em> WOAH 2021, ACL Anthology.</div>
+    <a class="paper-link" href="https://aclanthology.org/2021.woah-1.3/">https://aclanthology.org/2021.woah-1.3/</a>
+    <p class="paper-summary">
+      O estudo investiga a adaptação de domínio de modelos Transformer para detecção de linguagem abusiva, apresentando o <strong>HateBERT</strong>: uma versão do <code>bert-base-uncased</code> re-treinada por <em>Masked Language Modeling</em> sobre o corpus <strong>RAL-E</strong>, composto por aproximadamente 1,5 milhão de comentários (43,8 milhões de palavras) coletados de comunidades do Reddit banidas por discurso de ódio ou abuso. Os resultados comprovam que essa especialização de domínio supera consistentemente o BERT genérico em múltiplos benchmarks de detecção de toxicidade e discurso de ódio, transferindo-se melhor para expressões implícitas e jargões típicos da plataforma. Neste trabalho, o artigo sustenta a arquitetura do <code>HateBertClassifier</code> desenvolvido por Alexandre com <em>fine-tuning</em> contextual sobre o CADD.
+    </p>
+  </div>
+
+  <!-- ==================== PÁGINA 2 ==================== -->
+  <div class="page-break"></div>
+
+  <div class="page2-header">
+    <h2 style="margin:0; border-left:3.2px solid #1d4ed8;">4. Projeto Arquitetural e Principais Diagramas UML</h2>
+    <span>Detecção Contextual de Discurso de Ódio no Reddit — Nota 02</span>
+  </div>
+
+  <div class="diagram-card">
+    <div class="diagram-caption">
+      <span>Figura 1 — Diagrama de Classes UML (por pacote e aluno responsável)</span>
+      <small>Interfaces desacopladas para desenvolvimento paralelo</small>
+    </div>
+    <img class="diagram-img" src="diagramas_svg/01_diagrama_classes.svg" alt="Diagrama de Classes UML" />
+  </div>
+
+  <div class="diagram-card">
+    <div class="diagram-caption">
+      <span>Figura 2 — Diagrama de Sequência UML (fluxo ponta a ponta de análise)</span>
+      <small>Fallback PRAW → .json e inferência contextual em lote</small>
+    </div>
+    <img class="diagram-img" src="diagramas_svg/02_diagrama_sequencia.svg" alt="Diagrama de Sequência UML" />
+  </div>
+
+  <div class="legend-bar">
+    <div class="legend-row">
+      <strong>Responsáveis no UML:</strong>
+      <span class="badge b-blue">João Guilherme (Coleta)</span>
+      <span class="badge b-green">Caio (NLP / CADD / Baseline)</span>
+      <span class="badge b-purple">Alexandre (HateBERT)</span>
+      <span class="badge b-amber">Davi Falsão (FastAPI / SQLite)</span>
+      <span class="badge b-rose">LaFrancesco (React)</span>
+    </div>
+    <div><em>Obs.: Todos os 5 integrantes participam da implementação. Diagramas complementares de Casos de Uso e Componentes serão apresentados nos slides (11/12/2026).</em></div>
+  </div>
+
+</body>
+</html>
